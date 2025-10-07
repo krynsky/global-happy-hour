@@ -43,7 +43,9 @@ export const findFiveOClockLocations = (): LocationResult[] => {
           // Find toast phrase for this country
           const toastInfo = TOAST_PHRASES.find(
             toast => toast.country === location.country && toast.city === location.city
-          ) || TOAST_PHRASES.find(toast => toast.country === location.country) || TOAST_PHRASES[0];
+          ) || TOAST_PHRASES.find(
+            toast => toast.country === location.country && !toast.city
+          ) || TOAST_PHRASES[0];
   
           // Get a random drink image with URL validation
           let drinkImage;
